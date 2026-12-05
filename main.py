@@ -25,6 +25,12 @@ def main() -> None:
     assert 1 <= len(CALL) <= 160, f"call is {len(CALL)} chars"
     assert CALL.strip(), "call must not be only whitespace"
     assert CALL.count("\n") == 0, "call must be a single line"
+    # The judge brief needs a committed direction, a price level and a
+    # timeframe in one sentence: guard that all three markers are present
+    # so a future edit cannot silently ship a hedged or level-free call.
+    assert "$40,000" in CALL, "call must name its price level"
+    assert "48 hours" in CALL, "call must name its timeframe"
+    assert CALL.startswith("Bitcoin falls"), "call must commit a direction"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
